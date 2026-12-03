@@ -8,6 +8,10 @@ on:
 
   workflow_dispatch:
     inputs:
+      node_version:
+        description: "Node.js version to use"
+        required: false
+        default: "24"
       base_branch:
         description: "Base branch to create the PR against"
         required: true
@@ -31,6 +35,7 @@ jobs:
     if: (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success') || github.event_name == 'workflow_dispatch' || contains(fromJson(toJson(github.event.pull_request.labels)).*.name, 'review-required')
     uses: step-security/reusable-workflows/.github/workflows/auto_cherry_pick.yaml@v1
     with:
+      node_version: ${{ inputs.node_version || '24' }}
       original-owner: "yogeshlonkar"
       repo-name: "wait-for-jobs"
       base_branch: ${{ inputs.base_branch || 'main' }}

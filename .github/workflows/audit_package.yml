@@ -3,6 +3,10 @@ name: NPM Audit Fix Run
 on:
   workflow_dispatch:
     inputs:
+      node_version:
+        description: "Node.js version to use"
+        required: false
+        default: "24"
       force:
         description: "Use --force flag for npm audit fix?"
         required: true
@@ -18,6 +22,7 @@ jobs:
   audit-fix:
     uses: step-security/reusable-workflows/.github/workflows/audit_fix.yml@v1
     with:
+      node_version: ${{ inputs.node_version || '24' }}
       force: ${{ inputs.force || false }}
       base_branch: ${{ inputs.base_branch || 'main' }}
 

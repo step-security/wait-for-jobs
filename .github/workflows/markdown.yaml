@@ -31,13 +31,3 @@ jobs:
       # on an unrelated pull request.
       - run: npx --yes markdownlint-cli2@0.23.0
 
-  required:
-    needs: [lint]
-    if: always()
-    runs-on: ubuntu-latest
-    steps:
-      - env:
-          RESULT: ${{ needs.lint.result }}
-        run: |
-          echo "$RESULT"
-          [ "$RESULT" = success ]

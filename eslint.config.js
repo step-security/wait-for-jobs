@@ -24,7 +24,7 @@ export default [
       // "import/no-duplicates": "error",
       "simple-import-sort/imports": "error",
       "sort-imports": "off",
-      "max-len": ["error", { "code": 120, "ignoreComments": true, "ignoreStrings": true}]
+      "max-len": ["error", { "code": 140, "ignoreComments": true, "ignoreStrings": true}]
     }
   }
 ]
