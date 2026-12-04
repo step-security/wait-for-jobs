@@ -41,7 +41,7 @@
     "axios": "^1.21.0"
   },
   "devDependencies": {
-    "typescript": "^6.0.3",
+    "typescript": "^7.0.2",
     "@octokit/openapi-types": "^29.0.1",
     "@types/node": "^26.6.11",
     "@typescript-eslint/eslint-plugin": "^8.74.0",
