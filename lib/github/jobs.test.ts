@@ -25,7 +25,7 @@ vi.mock("@octokit/rest", () => ({
 beforeEach(() => {
     listJobsForWorkflowRunAttempt.mockClear();
     paginate.mockClear();
-    process.env.GITHUB_REPOSITORY = "yogeshlonkar/wait-for-job";
+    process.env.GITHUB_REPOSITORY = "step-security/wait-for-job";
     process.env.GITHUB_RUN_ID = "10";
     process.env.GITHUB_RUN_ATTEMPT = "1";
     process.env.GITHUB_API_URL = "https://api.github.com";
@@ -43,7 +43,7 @@ describe("getCurrentJobs", () => {
         await expect(getCurrentJobs("some-auth")).resolves.toEqual(jobsResponse.data);
         expect(paginate).toHaveBeenCalledWith(listJobsForWorkflowRunAttempt, {
             attempt_number: 1,
-            owner: "yogeshlonkar",
+            owner: "step-security",
             repo: "wait-for-job",
             run_id: 10
         });
