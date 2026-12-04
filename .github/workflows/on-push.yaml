@@ -15,9 +15,14 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - name: Harden the runner (Audit all outbound calls)
+        uses: step-security/harden-runner@v2
+        with:
+          egress-policy: audit
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Set Node.js 24.x
-        uses: actions/setup-node@v7
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24.x
           cache: 'npm'
@@ -32,6 +37,11 @@ jobs:
     outputs:
       out1: ${{ steps.s1.outputs.out1 }}
     steps:
+      - name: Harden the runner (Audit all outbound calls)
+        uses: step-security/harden-runner@v2
+        with:
+          egress-policy: audit
+
       - id: s1
         run: echo "out1=test-1" >> $GITHUB_OUTPUT
   job2:
@@ -41,12 +51,17 @@ jobs:
     outputs:
       out2: ${{ steps.s2.outputs.out2 }}
     steps:
+      - name: Harden the runner (Audit all outbound calls)
+        uses: step-security/harden-runner@v2
+        with:
+          egress-policy: audit
+
       - run: sleep 60
       - id: s2
         run: echo "out2=test-2" >> $GITHUB_OUTPUT
       - run: |
           echo '{"out2":"test-2"}' > output2.json
-      - uses: actions/upload-artifact@v7
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: output2.json
           path: output2.json
@@ -56,9 +71,14 @@ jobs:
     needs: job1
     runs-on: ubuntu-latest
     steps:
+      - name: Harden the runner (Audit all outbound calls)
+        uses: step-security/harden-runner@v2
+        with:
+          egress-policy: audit
+
       - run: |
           echo "Some step that can run without job 2:: ${{ needs.job1.outputs.out1 }}"
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - id: wait-for-jobs
         uses: ./
         with:
