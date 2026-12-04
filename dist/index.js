@@ -127516,8 +127516,12 @@ async function getOutput(artifactName) {
         throw new Error(`Failed to download artifact ${artifactName}`);
     }
     (0,core/* debug */.Yz)(`Artifact ${artifactName} was downloaded to ${downloadPath}`);
+    const safeName = (0,external_path_.basename)(artifactName);
+    if (safeName !== artifactName) {
+        throw new Error(`Invalid artifact name: "${artifactName}" must not contain path separators`);
+    }
     const readFile = (0,external_util_.promisify)((external_fs_default()).readFile);
-    const data = await readFile((0,external_path_.resolve)(downloadPath, artifactName));
+    const data = await readFile((0,external_path_.resolve)(downloadPath, safeName));
     return JSON.parse(data.toString());
 }
 

@@ -3,7 +3,7 @@ import { DefaultArtifactClient } from "@actions/artifact";
 import { debug } from "@actions/core";
 import fs from "fs";
 import { promisify } from "util";
-import { resolve } from "path";
+import { basename, resolve } from "path";
 
 const artifactClient = new DefaultArtifactClient();
 
@@ -23,7 +23,11 @@ export async function getOutput(artifactName: string): Promise<Record<string, un
         throw new Error(`Failed to download artifact ${artifactName}`);
     }
     debug(`Artifact ${artifactName} was downloaded to ${downloadPath}`);
+    const safeName = basename(artifactName);
+    if (safeName !== artifactName) {
+        throw new Error(`Invalid artifact name: "${artifactName}" must not contain path separators`);
+    }
     const readFile = promisify(fs.readFile);
-    const data = await readFile(resolve(downloadPath, artifactName));
+    const data = await readFile(resolve(downloadPath, safeName));
     return JSON.parse(data.toString());
 }
