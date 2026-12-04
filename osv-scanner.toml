@@ -1,0 +1,11 @@
+[[IgnoredVulns]]
+id = "GHSA-3g3m-2fjr-6pw4"
+reason = "glob AbortSignal bypass in archiver dependency — action never uses abort signals during glob operations, not exploitable"
+
+[[IgnoredVulns]]
+id = "GHSA-c859-jr93-m5j4"
+reason = "minimatch.escape() mismatch in archiver dependency — archiver does not use minimatch.escape(), not exploitable"
+
+[[IgnoredVulns]]
+id = "GHSA-g3hv-75wg-m249"
+reason = "minimatch DoS via globparts in archiver dependency — archiver uses fixed internal patterns, no user-supplied glob input, not exploitable"
