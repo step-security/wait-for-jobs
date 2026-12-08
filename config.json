@@ -1,0 +1,17 @@
+{
+  "$comment": "Managed automatically when syncing with upstream. Do not edit by hand.",
+  "schema_version": 1,
+  "onboarding_type": "copied",
+  "action_type": "node",
+  "upstream": {
+    "repository": "yogeshlonkar/wait-for-jobs",
+    "synced_tag": "v1.0.4",
+    "synced_commit": "8c6359f0b91000818ca5b3b8c6a44db5cf8133b9",
+    "archived": false
+  },
+  "build": {
+    "package_manager": "npm@11.19.1",
+    "node_version": "24",
+    "script": "build"
+  }
+}
