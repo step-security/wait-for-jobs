@@ -42,7 +42,7 @@
   },
   "devDependencies": {
     "typescript": "^6.0.3",
-    "@octokit/openapi-types": "^29.0.1",
+    "@octokit/openapi-types": "^30.0.0",
     "@types/node": "^26.6.11",
     "@typescript-eslint/eslint-plugin": "^8.74.0",
     "@typescript-eslint/parser": "^8.57.1",
